@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT MATAHARI TIRE INDONESIA - Portal Karyawan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'gradient-xy': 'gradient-xy 12s ease infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'gradient-xy': {
+                            '0%, 100%': { 'background-size': '400% 400%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .curved-header {
+            border-bottom-left-radius: 2.5rem;
+            border-bottom-right-radius: 2.5rem;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-200 text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- Shell Aplikasi Mobile-First -->
+    <div id="app-shell" class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative overflow-x-hidden flex flex-col">
+
+        <!-- ==================== NOTIFIKASI TOAST ==================== -->
+        <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+        <!-- ==================== 1. HALAMAN LOGIN GLASSMORPHISM ==================== -->
+        <section id="login-screen" class="min-h-screen flex flex-col justify-center p-6 bg-gradient-to-br from-blue-950 via-indigo-900 to-blue-800 animate-gradient-xy text-white relative overflow-hidden">
+            <!-- Ornamen Cahaya -->
+            <div class="absolute -top-24 -left-24 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-1/2 -right-24 w-72 h-72 bg-orange-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 left-10 w-64 h-64 bg-indigo-400/25 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Konten Utama Login -->
+            <div class="relative z-10 w-full space-y-6">
+                <!-- Kartu Putih Melayang Berisi Logo SVG MTI & Judul Perusahaan -->
+                <div class="text-center space-y-4">
+                    <div class="inline-flex items-center justify-center bg-white px-7 py-4 rounded-3xl shadow-2xl shadow-blue-950/60 border border-white/90 animate-float mx-auto">
+                        <svg viewBox="0 0 240 85" class="w-40 h-14" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MTI">
+                            <!-- Huruf M Biru Tua -->
+                            <path d="M 12 72 L 12 18 L 27 18 L 43 43 L 59 18 L 74 18 L 74 72 L 58 72 L 58 40 L 43 62 L 28 40 L 28 72 Z" fill="#0B5394"/>
+                            <!-- Lengkungan Oranye Utama -->
+                            <path d="M 65 72 C 74 28, 134 10, 188 38 C 142 22, 96 36, 86 72 Z" fill="#F26522"/>
+                            <!-- Lengkungan Biru Membentuk T -->
+                            <path d="M 106 46 C 132 28, 168 30, 196 52 L 180 57 C 166 46, 152 43, 143 43 L 143 72 L 127 72 L 127 44 C 119 45, 112 47, 106 46 Z" fill="#0B5394"/>
+                            <!-- Huruf I Biru Tua -->
+                            <rect x="208" y="18" width="17" height="54" fill="#0B5394"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h1 class="font-display font-extrabold text-xl tracking-wide text-white uppercase drop-shadow-sm">
+                            PT MATAHARI TIRE INDONESIA
+                        </h1>
+                        <p class="text-xs text-blue-200 font-medium mt-1">
+                            Portal Karyawan, Absensi GPS &amp; Laporan Kinerja
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Form Login Glassmorphism -->
+                <div class="glass-card rounded-3xl p-6 shadow-2xl space-y-5">
+                    <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+                        <div>
+                            <h2 class="font-display font-bold text-base text-white">Masuk Akun</h2>
+                            <p class="text-[11px] text-blue-200">Masukkan NIK &amp; Kata Sandi</p>
+                        </div>
+                        <button type="button" id="btn-demo-login" class="px-3 py-1.5 rounded-xl bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/50 text-amber-200 text-[11px] font-bold transition active:scale-95 flex items-center gap-1.5 shrink-0">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                            <span>Demo Login (Isi Otomatis)</span>
+                        </button>
+                    </div>
+
+                    <form id="login-form" class="space-y-4">
+                        <div>
+                            <label for="login-nik" class="block text-xs font-semibold text-blue-100 mb-1.5">NIK Karyawan</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-blue-200 pointer-events-none">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 10h2"/><path d="M15 14h2"/><path d="M6 16c.6-1.5 2-2 3-2s2.4.5 3 2"/></svg>
+                                </span>
+                                <input type="text" id="login-nik" value="2023052701" required placeholder="Contoh: 2023052701"
+                                    class="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-2xl text-sm text-white placeholder-blue-200/60 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="login-password" class="block text-xs font-semibold text-blue-100 mb-1.5">Kata Sandi</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-blue-200 pointer-events-none">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                </span>
+                                <input type="password" id="login-password" value="mti2026" required placeholder="••••••••"
+                                    class="w-full pl-10 pr-11 py-3 bg-white/10 border border-white/20 rounded-2xl text-sm text-white placeholder-blue-200/60 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition">
+                                <button type="button" id="btn-toggle-pwd" aria-label="Tampilkan Kata Sandi" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-blue-200 hover:text-white">
+                                    <svg id="eye-icon-open" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    <svg id="eye-icon-closed" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-display font-bold text-sm rounded-2xl shadow-lg shadow-blue-950/50 transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+                            <span>Masuk ke Portal</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. APLIKASI UTAMA ==================== -->
+        <div id="main-app" class="hidden flex-1 flex flex-col pb-24">
+
+            <!-- ========== TAB 1: BERANDA / DASHBOARD ========== -->
+            <section id="tab-dashboard" class="fade-in">
+                <!-- Header Melengkung (Curved Header) -->
+                <div class="curved-header bg-gradient-to-br from-blue-700 via-indigo-800 to-slate-900 text-white pt-6 pb-10 px-5 shadow-xl relative overflow-hidden">
+                    <div class="absolute -top-16 -right-16 w-48 h-48 bg-cyan-400/15 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-indigo-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <!-- Top Bar: Sapaan, Jam Real-time WIB & Lonceng Notifikasi dengan Badge Angka -->
+                    <div class="flex items-center justify-between mb-5 relative z-10">
+                        <div>
+                            <p id="greeting-text" class="text-xs text-indigo-200 font-medium">Selamat Malam,</p>
+                            <p id="live-clock" class="text-xs font-mono text-emerald-300 font-bold mt-0.5">00:00:00 WIB</p>
+                        </div>
+                        <button type="button" id="btn-bell-notif" title="Notifikasi" class="relative w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md flex items-center justify-center text-white transition border border-white/20 shadow">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            <span id="notif-badge-count" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center ring-2 ring-indigo-900">2</span>
+                        </button>
+                    </div>
+
+                    <!-- Kartu Status Karyawan Glassmorphism -->
+                    <div class="relative z-10 bg-white/12 backdrop-blur-md border border-white/20 rounded-3xl p-4 shadow-xl">
+                        <div class="flex items-center gap-4">
+                            <!-- Foto Profil Bulat (Klik untuk Upload / Ganti Foto) -->
+                            <div class="relative shrink-0 group">
+                                <label for="avatar-upload" class="cursor-pointer block relative" title="Klik untuk ganti foto profil">
+                                    <img id="user-avatar" src="https://ui-avatars.com/api/?name=Muchamad+Rizal&background=10b981&color=fff&size=150&bold=true"
+                                        alt="Foto Karyawan"
+                                        class="w-20 h-20 rounded-full object-cover border-2 border-emerald-400 shadow-lg group-hover:opacity-90 transition">
+                                    <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center border-2 border-slate-900 shadow">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                                    </span>
+                                </label>
+                                <input type="file" id="avatar-upload" accept="image/*" class="hidden">
+                            </div>
+
+                            <!-- Status SUDAH ABSEN / BELUM ABSEN, Nama, Jabatan, NIK -->
+                            <div class="flex-1 min-w-0">
+                                <div id="attendance-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold tracking-wider uppercase mb-1.5">
+                                    <span id="attendance-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span id="attendance-badge-text">SUDAH ABSEN</span>
+                                </div>
+
+                                <h2 id="display-name" class="font-display font-bold text-base text-white truncate">Muchamad Rizal</h2>
+                                <p id="display-role" class="text-xs text-indigo-200 truncate">Production &amp; Utility Specialist</p>
+                                <p class="text-[11px] text-slate-300 font-mono mt-1">
+                                    NIK: <span id="display-nik" class="text-white font-semibold">2023052701</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Jam Masuk & Tombol Toggle Absen Pulang / Absen Masuk -->
+                        <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+                            <div class="text-[11px] text-indigo-200 flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <span>Masuk: <strong id="checkin-time" class="text-white">07:28 WIB</strong></span>
+                            </div>
+                            <button type="button" id="btn-toggle-absen" class="px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white text-[11px] font-bold transition flex items-center gap-1.5 active:scale-95 border border-white/15">
+                                <svg class="w-3.5 h-3.5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                                <span id="btn-toggle-absen-text">Absen Pulang</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Utama Dashboard (Tanpa Banner Developer) -->
+                <div class="px-5 -mt-5 space-y-5 relative z-20">
+                    <!-- 3 Tombol Akses Cepat HANYA Judul Utama Tanpa Subteks Kecil -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" data-quick-tab="kamera" class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 hover:border-teal-200 hover:shadow-md transition flex flex-col items-center text-center group active:scale-95">
+                            <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-2 group-hover:scale-110 transition">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            </div>
+                            <p class="font-bold text-[11px] text-slate-800">Kamera GPS</p>
+                        </button>
+
+                        <button type="button" data-quick-tab="laporan" class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 hover:border-indigo-200 hover:shadow-md transition flex flex-col items-center text-center group active:scale-95">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2 group-hover:scale-110 transition">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                            </div>
+                            <p class="font-bold text-[11px] text-slate-800">Pencapaian</p>
+                        </button>
+
+                        <button type="button" data-quick-tab="izin" class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 hover:border-emerald-200 hover:shadow-md transition flex flex-col items-center text-center group active:scale-95">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2 group-hover:scale-110 transition">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                            </div>
+                            <p class="font-bold text-[11px] text-slate-800">Izin / Cuti</p>
+                        </button>
+                    </div>
+
+                    <!-- Ringkasan Kehadiran Bulan Ini -->
+                    <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500">Ringkasan Kehadiran Bulan Ini</h3>
+                            <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">100% Tepat Waktu</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-slate-50 p-2.5 rounded-2xl">
+                                <p class="font-display font-extrabold text-base text-slate-800">22 Hari</p>
+                                <p class="text-[10px] font-semibold text-slate-500">Hadir</p>
+                            </div>
+                            <div class="bg-emerald-50/70 p-2.5 rounded-2xl">
+                                <p class="font-display font-extrabold text-base text-emerald-700">100%</p>
+                                <p class="text-[10px] font-semibold text-emerald-600">Tepat Waktu</p>
+                            </div>
+                            <div class="bg-indigo-50/70 p-2.5 rounded-2xl">
+                                <p class="font-display font-extrabold text-base text-indigo-700">10 Hari</p>
+                                <p class="text-[10px] font-semibold text-indigo-600">Sisa Cuti</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aktivitas Terakhir -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-sm text-slate-800">Aktivitas Terakhir</h3>
+                            <button type="button" data-quick-tab="laporan" class="text-xs font-semibold text-indigo-600 hover:underline">Lihat Semua</button>
+                        </div>
+                        <div id="dashboard-recent-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TAB 2: KAMERA ABSEN WATERMARK GPS ========== -->
+            <section id="tab-kamera" class="hidden fade-in">
+                <div class="curved-header bg-gradient-to-r from-slate-900 via-teal-900 to-emerald-800 text-white pt-6 pb-8 px-5 shadow-md">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <button type="button" data-quick-tab="dashboard" class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white hover:bg-white/25 transition">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                            </button>
+                            <div>
+                                <h2 class="font-display font-bold text-lg">Kamera Absen GPS</h2>
+                                <p class="text-xs text-teal-200">Watermark lokasi, koordinat &amp; pukul WIB</p>
+                            </div>
+                        </div>
+                        <button type="button" id="btn-switch-camera" title="Putar Kamera Depan/Belakang" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 flex items-center gap-1.5 text-xs font-bold text-white transition active:scale-95">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/><path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/><circle cx="12" cy="12" r="3"/><path d="m18 22-3-3 3-3"/><path d="m6 2 3 3-3 3"/></svg>
+                            <span id="camera-facing-label">Belakang</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="px-5 -mt-4 space-y-4">
+                    <!-- Viewfinder Kamera Live / Simulasi Pabrik MTI -->
+                    <div class="relative rounded-3xl overflow-hidden bg-slate-950 shadow-xl border-2 border-slate-800 aspect-[3/4] flex items-center justify-center">
+                        <!-- Live Video Stream -->
+                        <video id="camera-stream" autoplay playsinline muted class="w-full h-full object-cover"></video>
+
+                        <!-- Fallback Canvas Simulasi Gedung Pabrik PT Matahari Tire Indonesia -->
+                        <canvas id="simulation-canvas" class="hidden w-full h-full object-cover"></canvas>
+
+                        <!-- Canvas Penggabungan Foto + Watermark Permanen -->
+                        <canvas id="watermark-canvas" class="hidden"></canvas>
+
+                        <!-- Preview Hasil Foto Setelah Dijepret -->
+                        <div id="captured-preview-wrapper" class="hidden absolute inset-0 bg-slate-950 flex flex-col">
+                            <img id="captured-preview-img" src="" alt="Hasil Foto Watermark" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Badge Mode Simulasi (jika kamera diblokir/tidak ada) -->
+                        <div id="sim-mode-badge" class="hidden absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-500/95 text-slate-950 text-[10px] font-extrabold tracking-wide shadow">
+                            SIMULASI AREA PABRIK PT MTI - KIP KENDAL
+                        </div>
+
+                        <!-- Overlay Watermark Real-Time di Pojok Kiri Bawah -->
+                        <div id="live-watermark-overlay" class="absolute bottom-3 left-3 right-3 bg-slate-950/85 backdrop-blur-md border border-emerald-400/45 rounded-2xl p-3 text-white pointer-events-none shadow-lg">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-1.5 mb-1.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> GPS VERIFIED WATERMARK
+                                </span>
+                                <span id="wm-live-time" class="text-[11px] font-mono font-bold text-amber-300">00:00:00 WIB</span>
+                            </div>
+                            <p class="text-[11px] font-bold text-white truncate">
+                                <span id="wm-user-name">Muchamad Rizal</span> • <span id="wm-user-nik" class="text-emerald-300 font-mono">NIK: 2023052701</span>
+                            </p>
+                            <p id="wm-live-date" class="text-[10px] font-medium text-slate-300 mt-0.5">Memuat tanggal...</p>
+                            <p id="wm-live-location" class="text-[11px] text-teal-300 font-medium truncate mt-0.5">
+                                PT Matahari Tire Indonesia - KIP Kendal
+                            </p>
+                            <p id="wm-live-coords" class="text-[10px] font-mono text-slate-300 mt-1 pt-1 border-t border-white/10">
+                                LAT: -6.942850 | LNG: 110.264120
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Tombol Mode Live Camera -->
+                    <div id="camera-live-controls" class="flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm">
+                        <button type="button" id="btn-refresh-gps" class="flex-1 py-3 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>Refresh GPS</span>
+                        </button>
+                        <button type="button" id="btn-capture-photo" class="flex-[1.6] py-3 px-4 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-teal-600/25 transition active:scale-95 flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            <span>Ambil Foto</span>
+                        </button>
+                    </div>
+
+                    <!-- Kontrol Tombol Setelah Foto Dijepret -->
+                    <div id="camera-preview-controls" class="hidden flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm">
+                        <button type="button" id="btn-retake-photo" class="flex-1 py-3 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                            <span>Ulangi</span>
+                        </button>
+                        <a id="btn-download-preview" href="#" download="Absen_GPS_MTI.jpg" class="flex-[1.6] py-3 px-4 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-indigo-600/25 transition active:scale-95 flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                            <span>Download Foto</span>
+                        </a>
+                    </div>
+
+                    <!-- Riwayat Foto Watermark -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h3 class="font-display font-bold text-sm text-slate-800">Riwayat Foto Watermark</h3>
+                            <span id="captured-count-badge" class="text-[11px] font-bold bg-teal-100 text-teal-700 px-2.5 py-0.5 rounded-full">0 Foto</span>
+                        </div>
+                        <div id="captured-photos-grid" class="grid grid-cols-2 gap-3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TAB 3: LAPORAN PENCAPAIAN KERJA ========== -->
+            <section id="tab-laporan" class="hidden fade-in">
+                <div class="curved-header bg-gradient-to-r from-indigo-700 to-blue-700 text-white pt-6 pb-8 px-5 shadow-md">
+                    <div class="flex items-center gap-3">
+                        <button type="button" data-quick-tab="dashboard" class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white hover:bg-white/25 transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                        </button>
+                        <div>
+                            <h2 class="font-display font-bold text-lg">Laporan Pencapaian Kerja</h2>
+                            <p class="text-xs text-indigo-200">Catat &amp; kirim realisasi target harian</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 -mt-4 space-y-5">
+                    <form id="achievement-form" class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-4">
+                        <div>
+                            <label for="ach-title" class="block text-xs font-bold text-slate-700 mb-1.5">Judul Tugas / Target</label>
+                            <input type="text" id="ach-title" required placeholder="Contoh: Kalibrasi &amp; Monitoring Parameter Produksi"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <div>
+                            <label for="ach-division" class="block text-xs font-bold text-slate-700 mb-1.5">Kategori Divisi</label>
+                            <select id="ach-division" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Production & Utility">Production &amp; Utility</option>
+                                <option value="Quality Control (QC)">Quality Control (QC)</option>
+                                <option value="Maintenance & Engineering">Maintenance &amp; Engineering</option>
+                                <option value="HSE & Safety">HSE &amp; Safety</option>
+                                <option value="Warehouse & Logistik">Warehouse &amp; Logistik</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="ach-percent" class="text-xs font-bold text-slate-700">Persentase Realisasi</label>
+                                <span id="ach-percent-label" class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-lg">100%</span>
+                            </div>
+                            <input type="range" id="ach-percent" min="0" max="100" value="100"
+                                class="w-full accent-indigo-600 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 font-medium mt-1">
+                                <span>0%</span>
+                                <span>50%</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="ach-desc" class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Pencapaian</label>
+                            <textarea id="ach-desc" rows="3" required placeholder="Tuliskan hasil pencapaian atau output kerja Anda hari ini..."
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs rounded-2xl shadow-lg shadow-indigo-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                            <span>Kirim Laporan Pencapaian</span>
+                        </button>
+                    </form>
+
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-800 mb-3">Riwayat Laporan Pencapaian</h3>
+                        <div id="achievement-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TAB 4: SUBMIT IZIN, CUTI & TERLAMBAT ========== -->
+            <section id="tab-izin" class="hidden fade-in">
+                <div class="curved-header bg-gradient-to-r from-emerald-600 to-teal-700 text-white pt-6 pb-8 px-5 shadow-md">
+                    <div class="flex items-center gap-3">
+                        <button type="button" data-quick-tab="dashboard" class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white hover:bg-white/25 transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                        </button>
+                        <div>
+                            <h2 class="font-display font-bold text-lg">Pengajuan Izin, Cuti &amp; Terlambat</h2>
+                            <p class="text-xs text-emerald-100">Formulir persetujuan kehadiran digital</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 -mt-4 space-y-5">
+                    <form id="leave-form" class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Kategori Pengajuan</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="leaveType" value="Izin Keperluan" checked class="peer hidden">
+                                    <div class="py-2.5 px-2 text-center rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition flex flex-col items-center gap-1">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                                        <span>Izin Keperluan</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="leaveType" value="Cuti Tahunan" class="peer hidden">
+                                    <div class="py-2.5 px-2 text-center rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:border-indigo-600 transition flex flex-col items-center gap-1">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35z"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/></svg>
+                                        <span>Cuti Tahunan</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="leaveType" value="Laporan Terlambat" class="peer hidden">
+                                    <div class="py-2.5 px-2 text-center rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition flex flex-col items-center gap-1">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>Laporan Terlambat</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="leave-start" class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Mulai</label>
+                                <input type="date" id="leave-start" required
+                                    class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div id="leave-end-wrapper">
+                                <label for="leave-end" class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Selesai</label>
+                                <input type="date" id="leave-end"
+                                    class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div id="late-time-wrapper" class="hidden">
+                                <label for="late-time" class="block text-xs font-bold text-slate-700 mb-1.5">Perkiraan Tiba</label>
+                                <input type="time" id="late-time" value="08:30"
+                                    class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="leave-reason" class="block text-xs font-bold text-slate-700 mb-1.5">Alasan Pengajuan</label>
+                            <textarea id="leave-reason" rows="3" required placeholder="Tuliskan alasan keperluan izin, cuti tahunan, atau kendala keterlambatan..."
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs rounded-2xl shadow-lg shadow-emerald-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                            <span>Submit Pengajuan</span>
+                        </button>
+                    </form>
+
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-800 mb-3">Riwayat Status Pengajuan</h3>
+                        <div id="leave-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TAB 5: PROFIL & TOMBOL INFO DEV BERANIMASI ========== -->
+            <section id="tab-profil" class="hidden fade-in">
+                <div class="curved-header bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white pt-8 pb-12 px-5 text-center shadow-lg relative">
+                    <div class="relative inline-block mb-3">
+                        <img id="profile-tab-avatar" src="https://ui-avatars.com/api/?name=Muchamad+Rizal&background=10b981&color=fff&size=150&bold=true"
+                            alt="Avatar" class="w-24 h-24 rounded-full object-cover border-4 border-emerald-400/80 shadow-xl mx-auto">
+                    </div>
+                    <h2 id="profile-tab-name" class="font-display font-bold text-lg">Muchamad Rizal</h2>
+                    <p id="profile-tab-role" class="text-xs text-emerald-400 font-medium">Production &amp; Utility Specialist</p>
+                    <p class="text-[11px] text-slate-400 font-mono mt-1">NIK: <span id="profile-tab-nik">2023052701</span></p>
+                </div>
+
+                <div class="px-5 -mt-6 space-y-4">
+                    <!-- Informasi Lengkap Akun Karyawan -->
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3">
+                        <h3 class="font-display font-bold text-xs uppercase tracking-wider text-slate-400">Informasi Akun Karyawan</h3>
+
+                        <div class="space-y-2.5 text-xs">
+                            <div class="flex justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500">Perusahaan</span>
+                                <span class="font-bold text-slate-800">PT Matahari Tire Indonesia</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500">Status Kehadiran</span>
+                                <span id="profile-status-text" class="font-bold text-emerald-600">SUDAH ABSEN</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500">Divisi / Departemen</span>
+                                <span class="font-semibold text-slate-800">Production &amp; Utility</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500">Lokasi Pabrik</span>
+                                <span class="font-semibold text-slate-800">KIP Kendal, Jawa Tengah</span>
+                            </div>
+                            <div class="flex justify-between py-1">
+                                <span class="text-slate-500">Sisa Cuti Tahunan</span>
+                                <span class="font-bold text-indigo-600">10 Hari</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Keluar dari Akun -->
+                    <button type="button" id="btn-logout" class="w-full py-3.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs rounded-2xl border border-rose-200 transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                        <span>Keluar dari Akun</span>
+                    </button>
+
+                    <!-- Tombol Kecil 'Info Dev' Beranimasi di Bagian PALING BAWAH -->
+                    <div class="pt-4 pb-2 flex justify-center">
+                        <button type="button" id="btn-open-dev-modal" class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white hover:bg-indigo-600 text-indigo-600 hover:text-white text-[11px] font-bold border border-indigo-200 shadow-sm transition-all duration-300 active:scale-95">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            <svg class="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <span>Info Dev</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== NAVIGASI BAWAH (5 TAB) ==================== -->
+            <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-2.5 flex justify-around items-center z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+                <button type="button" data-nav="dashboard" class="nav-item flex flex-col items-center gap-1 text-indigo-600 font-bold transition">
+                    <div class="w-9 h-7 rounded-full bg-indigo-50 flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </div>
+                    <span class="text-[10px]">Beranda</span>
+                </button>
+
+                <button type="button" data-nav="kamera" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 font-medium transition">
+                    <div class="w-9 h-7 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    </div>
+                    <span class="text-[10px]">Kamera</span>
+                </button>
+
+                <button type="button" data-nav="laporan" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 font-medium transition">
+                    <div class="w-9 h-7 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+                    </div>
+                    <span class="text-[10px]">Laporan</span>
+                </button>
+
+                <button type="button" data-nav="izin" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 font-medium transition">
+                    <div class="w-9 h-7 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><line x1="12" x2="12" y1="14" y2="18"/><line x1="10" x2="14" y1="16" y2="16"/></svg>
+                    </div>
+                    <span class="text-[10px]">Izin</span>
+                </button>
+
+                <button type="button" data-nav="profil" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 font-medium transition">
+                    <div class="w-9 h-7 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <span class="text-[10px]">Profil</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- ==================== MODAL POP-UP DEVELOPER (ANIMASI HALUS) ==================== -->
+        <div id="dev-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-5 transition-opacity duration-300 opacity-0">
+            <div id="dev-modal-card" class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-white/15 relative overflow-hidden transform scale-90 translate-y-4 opacity-0 transition-all duration-300 ease-out">
+                <div class="absolute -top-12 -right-12 w-36 h-36 bg-emerald-500/25 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-indigo-500/30 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
+
+                <button type="button" id="btn-close-dev-x" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+
+                <div class="relative z-10">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 flex items-center justify-center font-display font-extrabold text-xl shadow-lg shadow-emerald-500/30 mb-4 animate-float">
+                        MR
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-1 rounded-full">
+                        Developer Profile
+                    </span>
+                    <h3 class="font-display font-extrabold text-xl text-white mt-2.5">Muchamad Rizal</h3>
+                    <p class="text-xs text-indigo-200 mt-0.5">Fullstack Web &amp; Mobile App Developer</p>
+
+                    <p class="text-xs text-slate-300 leading-relaxed mt-3">
+                        Aplikasi Portal Karyawan <strong class="text-white">PT Matahari Tire Indonesia</strong> dikembangkan oleh <strong class="text-emerald-400">Muchamad Rizal</strong> untuk menghadirkan sistem absensi kamera GPS watermark, pelaporan pencapaian kerja, serta pengajuan administrasi kehadiran secara digital.
+                    </p>
+
+                    <div class="mt-4 p-3.5 bg-white/5 rounded-2xl border border-white/10 text-xs text-slate-200 space-y-2">
+                        <p class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Fullstack Web &amp; Mobile UI/UX Architecture</p>
+                        <p class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> HTML5 Canvas GPS Watermark &amp; Geolocation</p>
+                        <p class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Progressive Web App (PWA) &amp; LocalStorage Sync</p>
+                    </div>
+
+                    <button type="button" id="btn-close-dev-main" class="w-full mt-5 py-3 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-xs rounded-2xl shadow-lg shadow-emerald-500/20 transition transform active:scale-95">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC (SAFE DOM INITIALIZATION) ==================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            // --- Data Default ---
+            const DEFAULT_USER = {
+                nik: "2023052701",
+                name: "Muchamad Rizal",
+                role: "Production & Utility Specialist",
+                avatar: "https://ui-avatars.com/api/?name=Muchamad+Rizal&background=10b981&color=fff&size=150&bold=true",
+                isCheckedIn: true,
+                checkinTime: "07:28 WIB"
+            };
+
+            const DEFAULT_ACHIEVEMENTS = [
+                {
+                    id: 1,
+                    title: "Monitoring & Kalibrasi Parameter Boiler Harian",
+                    division: "Production & Utility",
+                    percent: 100,
+                    desc: "Seluruh tekanan dan temperatur operasi terpantau stabil sesuai standar SOP tanpa downtime.",
+                    date: "Hari ini, 14:15 WIB"
+                },
+                {
+                    id: 2,
+                    title: "Digitalisasi Checklist Preventive Maintenance",
+                    division: "Maintenance & Engineering",
+                    percent: 95,
+                    desc: "Mempercepat pencatatan inspeksi shift hingga 35% lebih efisien.",
+                    date: "Kemarin, 16:40 WIB"
+                }
+            ];
+
+            const DEFAULT_LEAVES = [
+                {
+                    id: 101,
+                    type: "Cuti Tahunan",
+                    dateRange: "12 Des 2026 - 13 Des 2026",
+                    reason: "Keperluan acara keluarga di luar kota.",
+                    status: "Disetujui"
+                },
+                {
+                    id: 102,
+                    type: "Laporan Terlambat",
+                    dateRange: "01 Des 2026 (Perkiraan Tiba 08:15 WIB)",
+                    reason: "Hujan deras dan kepadatan lalu lintas jalur arteri.",
+                    status: "Tercatat"
+                }
+            ];
+
+            // --- Safe Storage Helper ---
+            function loadStorage(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (err) {
+                    return fallback;
+                }
+            }
+
+            function saveStorage(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (err) {
+                    // Abaikan jika mode private browsing membatasi storage
+                }
+            }
+
+            let userData = loadStorage("mti_portal_user", Object.assign({}, DEFAULT_USER));
+            let achievements = loadStorage("mti_portal_ach", DEFAULT_ACHIEVEMENTS.slice());
+            let leaves = loadStorage("mti_portal_leaves", DEFAULT_LEAVES.slice());
+            let capturedPhotos = loadStorage("mti_portal_photos", []);
+
+            // --- State Kamera & GPS ---
+            let cameraStream = null;
+            let currentFacingMode = "environment";
+            let isSimulationMode = false;
+            let simAnimationFrame = null;
+            let gpsState = {
+                lat: -6.942850,
+                lng: 110.264120,
+                locationName: "PT Matahari Tire Indonesia - KIP Kendal"
+            };
+
+            // --- Helper Elemen Aman ---
+            function byId(id) {
+                return document.getElementById(id);
+            }
+
+            // --- Notifikasi Toast ---
+            function showToast(title, message, type) {
+                const container = byId("toast-container");
+                if (!container) return;
+
+                const isInfo = type === "info";
+                const toast = document.createElement("div");
+                toast.className = "bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-start gap-3 fade-in pointer-events-auto";
+                toast.innerHTML = `
+                    <div class="mt-0.5 ${isInfo ? "text-indigo-400" : "text-emerald-400"} font-bold text-sm">${isInfo ? "ℹ" : "✓"}</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-xs text-white">${title}</p>
+                        <p class="text-[11px] text-slate-300 mt-0.5">${message}</p>
+                    </div>
+                `;
+                container.appendChild(toast);
+
+                setTimeout(function () {
+                    toast.style.opacity = "0";
+                    toast.style.transform = "translateY(-8px)";
+                    toast.style.transition = "all 0.3s ease";
+                    setTimeout(function () {
+                        if (toast.parentNode) toast.parentNode.removeChild(toast);
+                    }, 300);
+                }, 3200);
+            }
+
+            // --- Jam Digital WIB & Sapaan Dinamis ---
+            function updateClock() {
+                const now = new Date();
+                const hours = now.getHours();
+                let greeting = "Selamat Malam,";
+                if (hours >= 4 && hours < 11) greeting = "Selamat Pagi,";
+                else if (hours >= 11 && hours < 15) greeting = "Selamat Siang,";
+                else if (hours >= 15 && hours < 18) greeting = "Selamat Sore,";
+
+                const hh = String(now.getHours()).padStart(2, "0");
+                const mm = String(now.getMinutes()).padStart(2, "0");
+                const ss = String(now.getSeconds()).padStart(2, "0");
+                const timeFormatted = `${hh}:${mm}:${ss} WIB`;
+
+                const dateFormatted = now.toLocaleDateString("id-ID", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+
+                const greetEl = byId("greeting-text");
+                const clockEl = byId("live-clock");
+                const wmTimeEl = byId("wm-live-time");
+                const wmDateEl = byId("wm-live-date");
+
+                if (greetEl) greetEl.textContent = greeting;
+                if (clockEl) clockEl.textContent = timeFormatted;
+                if (wmTimeEl) wmTimeEl.textContent = timeFormatted;
+                if (wmDateEl) wmDateEl.textContent = dateFormatted;
+            }
+
+            // --- Render Profil & Status Absensi ---
+            function renderUserProfile() {
+                const els = {
+                    displayName: byId("display-name"),
+                    displayRole: byId("display-role"),
+                    displayNik: byId("display-nik"),
+                    userAvatar: byId("user-avatar"),
+                    profileName: byId("profile-tab-name"),
+                    profileRole: byId("profile-tab-role"),
+                    profileNik: byId("profile-tab-nik"),
+                    profileAvatar: byId("profile-tab-avatar"),
+                    wmName: byId("wm-user-name"),
+                    wmNik: byId("wm-user-nik"),
+                    badge: byId("attendance-badge"),
+                    badgeDot: byId("attendance-dot"),
+                    badgeText: byId("attendance-badge-text"),
+                    checkinTime: byId("checkin-time"),
+                    btnToggleText: byId("btn-toggle-absen-text"),
+                    profileStatus: byId("profile-status-text")
+                };
+
+                if (els.displayName) els.displayName.textContent = userData.name;
+                if (els.displayRole) els.displayRole.textContent = userData.role;
+                if (els.displayNik) els.displayNik.textContent = userData.nik;
+                if (els.userAvatar) els.userAvatar.src = userData.avatar;
+
+                if (els.profileName) els.profileName.textContent = userData.name;
+                if (els.profileRole) els.profileRole.textContent = userData.role;
+                if (els.profileNik) els.profileNik.textContent = userData.nik;
+                if (els.profileAvatar) els.profileAvatar.src = userData.avatar;
+
+                if (els.wmName) els.wmName.textContent = userData.name;
+                if (els.wmNik) els.wmNik.textContent = "NIK: " + userData.nik;
+
+                if (userData.isCheckedIn) {
+                    if (els.badge) {
+                        els.badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold tracking-wider uppercase mb-1.5";
+                    }
+                    if (els.badgeDot) {
+                        els.badgeDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
+                    }
+                    if (els.badgeText) els.badgeText.textContent = "SUDAH ABSEN";
+                    if (els.checkinTime) els.checkinTime.textContent = userData.checkinTime;
+                    if (els.btnToggleText) els.btnToggleText.textContent = "Absen Pulang";
+                    if (els.profileStatus) {
+                        els.profileStatus.textContent = "SUDAH ABSEN (" + userData.checkinTime + ")";
+                        els.profileStatus.className = "font-bold text-emerald-600";
+                    }
+                } else {
+                    if (els.badge) {
+                        els.badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/25 border border-rose-400/50 text-rose-200 text-[10px] font-extrabold tracking-wider uppercase mb-1.5";
+                    }
+                    if (els.badgeDot) {
+                        els.badgeDot.className = "w-2 h-2 rounded-full bg-rose-400";
+                    }
+                    if (els.badgeText) els.badgeText.textContent = "BELUM ABSEN";
+                    if (els.checkinTime) els.checkinTime.textContent = "Belum Check-In";
+                    if (els.btnToggleText) els.btnToggleText.textContent = "Absen Masuk";
+                    if (els.profileStatus) {
+                        els.profileStatus.textContent = "BELUM ABSEN";
+                        els.profileStatus.className = "font-bold text-rose-600";
+                    }
+                }
+            }
+
+            function showMainApp() {
+                const loginScreen = byId("login-screen");
+                const mainApp = byId("main-app");
+                if (loginScreen) loginScreen.classList.add("hidden");
+                if (mainApp) mainApp.classList.remove("hidden");
+            }
+
+            // --- Navigasi Antar Tab ---
+            function switchTab(tabName) {
+                const tabs = ["dashboard", "kamera", "laporan", "izin", "profil"];
+                tabs.forEach(function (t) {
+                    const sec = byId("tab-" + t);
+                    if (sec) sec.classList.add("hidden");
+                });
+
+                const targetSec = byId("tab-" + tabName);
+                if (targetSec) targetSec.classList.remove("hidden");
+
+                if (tabName === "kamera") {
+                    retakeCameraPhoto(true);
+                    startCamera();
+                    refreshGPSLocation(true);
+                } else {
+                    stopCamera();
+                }
+
+                document.querySelectorAll(".nav-item").forEach(function (btn) {
+                    const isTarget = btn.getAttribute("data-nav") === tabName;
+                    const iconBox = btn.querySelector("div");
+                    if (isTarget) {
+                        btn.classList.remove("text-slate-400", "font-medium");
+                        btn.classList.add("text-indigo-600", "font-bold");
+                        if (iconBox) iconBox.classList.add("bg-indigo-50");
+                    } else {
+                        btn.classList.add("text-slate-400", "font-medium");
+                        btn.classList.remove("text-indigo-600", "font-bold");
+                        if (iconBox) iconBox.classList.remove("bg-indigo-50");
+                    }
+                });
+
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            // --- Kamera Live & Simulasi Area Pabrik PT MTI ---
+            function startCamera() {
+                const video = byId("camera-stream");
+                const simCanvas = byId("simulation-canvas");
+                const simBadge = byId("sim-mode-badge");
+                stopCamera();
+
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    enableFactorySimulation();
+                    return;
+                }
+
+                navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: currentFacingMode },
+                    audio: false
+                }).then(function (stream) {
+                    cameraStream = stream;
+                    isSimulationMode = false;
+                    if (video) {
+                        video.srcObject = stream;
+                        video.classList.remove("hidden");
+                    }
+                    if (simCanvas) simCanvas.classList.add("hidden");
+                    if (simBadge) simBadge.classList.add("hidden");
+                }).catch(function () {
+                    enableFactorySimulation();
+                });
+            }
+
+            function enableFactorySimulation() {
+                isSimulationMode = true;
+                const video = byId("camera-stream");
+                const simCanvas = byId("simulation-canvas");
+                const simBadge = byId("sim-mode-badge");
+
+                if (video) video.classList.add("hidden");
+                if (simCanvas) simCanvas.classList.remove("hidden");
+                if (simBadge) simBadge.classList.remove("hidden");
+
+                if (!simCanvas) return;
+                simCanvas.width = 720;
+                simCanvas.height = 960;
+                const ctx = simCanvas.getContext("2d");
+                let frame = 0;
+
+                function renderFactoryScene() {
+                    if (!isSimulationMode) return;
+                    frame++;
+
+                    // Langit Biru Cerah
+                    const skyGrad = ctx.createLinearGradient(0, 0, 0, 620);
+                    skyGrad.addColorStop(0, "#1e40af");
+                    skyGrad.addColorStop(0.55, "#3b82f6");
+                    skyGrad.addColorStop(1, "#93c5fd");
+                    ctx.fillStyle = skyGrad;
+                    ctx.fillRect(0, 0, 720, 960);
+
+                    // Awan Bergerak Halus
+                    const cloudOffset = (frame * 0.35) % 860;
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+                    ctx.beginPath();
+                    ctx.arc(cloudOffset - 80, 140, 48, 0, Math.PI * 2);
+                    ctx.arc(cloudOffset - 35, 130, 58, 0, Math.PI * 2);
+                    ctx.arc(cloudOffset + 20, 145, 42, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Crane Industri
+                    ctx.strokeStyle = "#b91c1c";
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(40, 310);
+                    ctx.lineTo(440, 210);
+                    ctx.moveTo(150, 282);
+                    ctx.lineTo(150, 420);
+                    ctx.stroke();
+
+                    // Gedung Utama PT Matahari Tire Indonesia
+                    ctx.fillStyle = "#f8fafc";
+                    ctx.fillRect(45, 360, 630, 450);
+
+                    // Sisi Kanan Gedung
+                    ctx.fillStyle = "#cbd5e1";
+                    ctx.fillRect(530, 360, 145, 450);
+
+                    // Garis Vertikal Oranye Khas Fasad MTI
+                    ctx.fillStyle = "#f26522";
+                    for (let x = 70; x <= 500; x += 22) {
+                        ctx.fillRect(x, 425, 7, 260);
+                    }
+
+                    // Panel Biru Logo MTI di Atas Gedung
+                    ctx.fillStyle = "#0b5394";
+                    ctx.fillRect(280, 365, 235, 92);
+
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "bold 42px Plus Jakarta Sans, sans-serif";
+                    ctx.fillText("M", 298, 426);
+                    ctx.fillText("T", 415, 426);
+                    ctx.fillText("I", 475, 426);
+
+                    ctx.strokeStyle = "#f26522";
+                    ctx.lineWidth = 10;
+                    ctx.beginPath();
+                    ctx.arc(395, 435, 52, Math.PI * 1.15, Math.PI * 1.85);
+                    ctx.stroke();
+
+                    // Kanopi Depan
+                    ctx.fillStyle = "#475569";
+                    ctx.fillRect(25, 570, 470, 28);
+                    ctx.fillStyle = "#ea580c";
+                    ctx.fillRect(75, 598, 22, 95);
+                    ctx.fillRect(365, 598, 22, 95);
+
+                    // Halaman Depan Pabrik
+                    ctx.fillStyle = "#1e293b";
+                    ctx.fillRect(0, 690, 720, 270);
+
+                    simAnimationFrame = requestAnimationFrame(renderFactoryScene);
+                }
+                renderFactoryScene();
+            }
+
+            function stopCamera() {
+                if (cameraStream) {
+                    cameraStream.getTracks().forEach(function (track) {
+                        track.stop();
+                    });
+                    cameraStream = null;
+                }
+                isSimulationMode = false;
+                if (simAnimationFrame) {
+                    cancelAnimationFrame(simAnimationFrame);
+                    simAnimationFrame = null;
+                }
+            }
+
+            function refreshGPSLocation(silent) {
+                const locEl = byId("wm-live-location");
+                const coordsEl = byId("wm-live-coords");
+
+                if (!navigator.geolocation) {
+                    if (!silent) showToast("GPS Terkunci", "Menggunakan koordinat PT Matahari Tire Indonesia - KIP Kendal.", "info");
+                    return;
+                }
+
+                navigator.geolocation.getCurrentPosition(
+                    function (pos) {
+                        gpsState.lat = pos.coords.latitude;
+                        gpsState.lng = pos.coords.longitude;
+                        if (coordsEl) {
+                            coordsEl.textContent = `LAT: ${gpsState.lat.toFixed(6)} | LNG: ${gpsState.lng.toFixed(6)}`;
+                        }
+                        if (locEl) {
+                            locEl.textContent = "PT Matahari Tire Indonesia - KIP Kendal (GPS Aktif)";
+                        }
+                        if (!silent) {
+                            showToast("GPS Diperbarui", `Lat: ${gpsState.lat.toFixed(6)}, Lng: ${gpsState.lng.toFixed(6)}`);
+                        }
+                    },
+                    function () {
+                        if (coordsEl) {
+                            coordsEl.textContent = `LAT: ${gpsState.lat.toFixed(6)} | LNG: ${gpsState.lng.toFixed(6)}`;
+                        }
+                        if (!silent) {
+                            showToast("GPS Terkunci", "Koordinat default KIP Kendal (-6.942850, 110.264120) aktif.", "info");
+                        }
+                    },
+                    { enableHighAccuracy: true, timeout: 5000 }
+                );
+            }
+
+            function drawRoundedRect(ctx, x, y, width, height, radius) {
+                ctx.beginPath();
+                ctx.moveTo(x + radius, y);
+                ctx.lineTo(x + width - radius, y);
+                ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+                ctx.lineTo(x + width, y + height - radius);
+                ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                ctx.lineTo(x + radius, y + height);
+                ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+                ctx.lineTo(x, y + radius);
+                ctx.quadraticCurveTo(x, y, x + radius, y);
+                ctx.closePath();
+            }
+
+            function captureWatermarkedPhoto() {
+                const video = byId("camera-stream");
+                const simCanvas = byId("simulation-canvas");
+                const canvas = byId("watermark-canvas");
+                if (!canvas) return;
+
+                let sourceEl = video;
+                let w = (video && video.videoWidth) ? video.videoWidth : 720;
+                let h = (video && video.videoHeight) ? video.videoHeight : 960;
+
+                if (isSimulationMode || !video || !video.srcObject || video.readyState < 2) {
+                    sourceEl = simCanvas;
+                    w = (simCanvas && simCanvas.width) ? simCanvas.width : 720;
+                    h = (simCanvas && simCanvas.height) ? simCanvas.height : 960;
+                }
+
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext("2d");
+
+                if (sourceEl) {
+                    ctx.drawImage(sourceEl, 0, 0, w, h);
+                }
+
+                // Watermark Permanen di Canvas
+                const pad = Math.round(w * 0.04);
+                const boxHeight = Math.round(h * 0.21);
+                const boxY = h - boxHeight - pad;
+
+                ctx.fillStyle = "rgba(15, 23, 42, 0.86)";
+                drawRoundedRect(ctx, pad, boxY, w - pad * 2, boxHeight, 18);
+                ctx.fill();
+
+                ctx.strokeStyle = "rgba(52, 211, 153, 0.8)";
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, "0");
+                const mm = String(now.getMinutes()).padStart(2, "0");
+                const ss = String(now.getSeconds()).padStart(2, "0");
+                const timeStr = `${hh}:${mm}:${ss} WIB`;
+                const dateStr = now.toLocaleDateString("id-ID", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                });
+
+                const textX = pad + 18;
+                let textY = boxY + Math.round(boxHeight * 0.24);
+
+                ctx.fillStyle = "#34d399";
+                ctx.font = `bold ${Math.round(w * 0.027)}px Inter, sans-serif`;
+                ctx.fillText(`PT MTI • ${userData.name.toUpperCase()} (NIK: ${userData.nik})`, textX, textY);
+
+                textY += Math.round(boxHeight * 0.23);
+                ctx.fillStyle = "#fbbf24";
+                ctx.font = `bold ${Math.round(w * 0.03)}px monospace`;
+                ctx.fillText(`PUKUL: ${timeStr} | ${dateStr}`, textX, textY);
+
+                textY += Math.round(boxHeight * 0.22);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = `600 ${Math.round(w * 0.024)}px Inter, sans-serif`;
+                ctx.fillText(`LOKASI: ${gpsState.locationName}`, textX, textY);
+
+                textY += Math.round(boxHeight * 0.21);
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = `${Math.round(w * 0.023)}px monospace`;
+                ctx.fillText(`KOORDINAT: LAT ${gpsState.lat.toFixed(6)} | LNG ${gpsState.lng.toFixed(6)}`, textX, textY);
+
+                const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+                const photoObj = {
+                    id: Date.now(),
+                    image: dataUrl,
+                    time: timeStr,
+                    date: dateStr,
+                    coords: `${gpsState.lat.toFixed(6)}, ${gpsState.lng.toFixed(6)}`
+                };
+
+                const previewImg = byId("captured-preview-img");
+                const previewWrap = byId("captured-preview-wrapper");
+                const wmOverlay = byId("live-watermark-overlay");
+                const liveControls = byId("camera-live-controls");
+                const previewControls = byId("camera-preview-controls");
+                const dlBtn = byId("btn-download-preview");
+
+                if (previewImg) previewImg.src = dataUrl;
+                if (previewWrap) previewWrap.classList.remove("hidden");
+                if (wmOverlay) wmOverlay.classList.add("hidden");
+                if (liveControls) liveControls.classList.add("hidden");
+                if (previewControls) previewControls.classList.remove("hidden");
+
+                if (dlBtn) {
+                    dlBtn.href = dataUrl;
+                    dlBtn.download = `Absen_MTI_${userData.nik}_${photoObj.id}.jpg`;
+                }
+
+                capturedPhotos.unshift(photoObj);
+                if (capturedPhotos.length > 6) capturedPhotos.pop();
+                saveStorage("mti_portal_photos", capturedPhotos);
+                renderCapturedPhotos();
+
+                showToast("Foto Berhasil Diambil!", `Watermark lokasi & pukul ${timeStr} tercetak permanen.`);
+            }
+
+            function retakeCameraPhoto(silent) {
+                const previewWrap = byId("captured-preview-wrapper");
+                const wmOverlay = byId("live-watermark-overlay");
+                const liveControls = byId("camera-live-controls");
+                const previewControls = byId("camera-preview-controls");
+
+                if (previewWrap) previewWrap.classList.add("hidden");
+                if (wmOverlay) wmOverlay.classList.remove("hidden");
+                if (liveControls) liveControls.classList.remove("hidden");
+                if (previewControls) previewControls.classList.add("hidden");
+
+                if (!silent) {
+                    showToast("Kamera Siap", "Silakan ambil foto absensi Anda kembali.", "info");
+                }
+            }
+
+            function renderCapturedPhotos() {
+                const grid = byId("captured-photos-grid");
+                const badge = byId("captured-count-badge");
+                if (!grid || !badge) return;
+
+                badge.textContent = `${capturedPhotos.length} Foto`;
+                if (capturedPhotos.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-2 bg-white p-5 rounded-2xl border border-dashed border-slate-200 text-center text-xs text-slate-400">
+                            Belum ada riwayat foto watermark. Tekan tombol <strong>Ambil Foto</strong> di atas.
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = capturedPhotos.map(function (p) {
+                    return `
+                        <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm relative">
+                            <img src="${p.image}" alt="Watermark Photo" class="w-full h-44 object-cover">
+                            <a href="${p.image}" download="Absen_MTI_${p.id}.jpg" title="Download Foto" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-900/80 text-white flex items-center justify-center hover:bg-teal-500 transition text-xs font-bold">
+                                ↓
+                            </a>
+                            <div class="p-2.5 text-[10px]">
+                                <p class="font-bold text-slate-800 truncate">${p.time}</p>
+                                <p class="text-teal-600 font-mono truncate mt-0.5">${p.coords}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            // --- Render Laporan Pencapaian ---
+            function renderAchievements() {
+                const listEl = byId("achievement-list");
+                const recentEl = byId("dashboard-recent-list");
+
+                if (listEl) {
+                    listEl.innerHTML = achievements.map(function (item) {
+                        return `
+                            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="inline-block text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md mb-1">${item.division || "Production & Utility"}</span>
+                                        <h4 class="font-display font-bold text-sm text-slate-800">${item.title}</h4>
+                                    </div>
+                                    <span class="text-xs font-extrabold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-xl shrink-0">${item.percent}%</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+                                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-full rounded-full" style="width: ${item.percent}%"></div>
+                                </div>
+                                <p class="text-[10px] text-slate-400 pt-0.5">${item.date}</p>
+                            </div>
+                        `;
+                    }).join("");
+                }
+
+                if (recentEl) {
+                    recentEl.innerHTML = achievements.slice(0, 2).map(function (item) {
+                        return `
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 font-bold text-xs">
+                                        KPI
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-xs text-slate-800 truncate">${item.title}</p>
+                                        <p class="text-[11px] text-slate-400">${item.date}</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg shrink-0">${item.percent}%</span>
+                            </div>
+                        `;
+                    }).join("");
+                }
+            }
+
+            // --- Render Pengajuan Izin, Cuti & Terlambat ---
+            function renderLeaves() {
+                const listEl = byId("leave-list");
+                if (!listEl) return;
+
+                listEl.innerHTML = leaves.map(function (item) {
+                    let badgeStyle = "bg-emerald-50 text-emerald-700 border-emerald-200";
+                    if (item.type === "Cuti Tahunan") badgeStyle = "bg-indigo-50 text-indigo-700 border-indigo-200";
+                    if (item.type === "Laporan Terlambat") badgeStyle = "bg-amber-50 text-amber-700 border-amber-200";
+
+                    return `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${item.type}</span>
+                                <span class="text-[11px] font-semibold text-emerald-600">${item.status}</span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-800">${item.dateRange}</p>
+                            <p class="text-xs text-slate-600">${item.reason}</p>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            // --- Modal Info Dev Beranimasi ---
+            function openDevModal() {
+                const modal = byId("dev-modal");
+                const card = byId("dev-modal-card");
+                if (!modal || !card) return;
+
+                modal.classList.remove("hidden");
+                requestAnimationFrame(function () {
+                    modal.classList.remove("opacity-0");
+                    modal.classList.add("opacity-100");
+                    card.classList.remove("scale-90", "translate-y-4", "opacity-0");
+                    card.classList.add("scale-100", "translate-y-0", "opacity-100");
+                });
+            }
+
+            function closeDevModal() {
+                const modal = byId("dev-modal");
+                const card = byId("dev-modal-card");
+                if (!modal || !card) return;
+
+                modal.classList.remove("opacity-100");
+                modal.classList.add("opacity-0");
+                card.classList.remove("scale-100", "translate-y-0", "opacity-100");
+                card.classList.add("scale-90", "translate-y-4", "opacity-0");
+                setTimeout(function () {
+                    modal.classList.add("hidden");
+                }, 300);
+            }
+
+            // --- Inisialisasi Semua Event Listener Setelah DOM Siap ---
+            document.addEventListener("DOMContentLoaded", function () {
+                updateClock();
+                setInterval(updateClock, 1000);
+
+                const today = new Date().toISOString().split("T")[0];
+                const leaveStartInput = byId("leave-start");
+                const leaveEndInput = byId("leave-end");
+                if (leaveStartInput) leaveStartInput.value = today;
+                if (leaveEndInput) leaveEndInput.value = today;
+
+                // Cek status login tersimpan
+                try {
+                    if (localStorage.getItem("mti_portal_logged_in") === "true") {
+                        showMainApp();
+                    }
+                } catch (err) {}
+
+                renderUserProfile();
+                renderAchievements();
+                renderLeaves();
+                renderCapturedPhotos();
+                refreshGPSLocation(true);
+
+                // 1. Demo Login Otomatis
+                const btnDemoLogin = byId("btn-demo-login");
+                if (btnDemoLogin) {
+                    btnDemoLogin.addEventListener("click", function () {
+                        const nikInput = byId("login-nik");
+                        const pwdInput = byId("login-password");
+                        if (nikInput) nikInput.value = "2023052701";
+                        if (pwdInput) pwdInput.value = "mti2026";
+
+                        userData.nik = "2023052701";
+                        userData.name = "Muchamad Rizal";
+                        userData.role = "Production & Utility Specialist";
+                        saveStorage("mti_portal_user", userData);
+                        try { localStorage.setItem("mti_portal_logged_in", "true"); } catch (e) {}
+
+                        renderUserProfile();
+                        showMainApp();
+                        showToast("Demo Login Berhasil!", `Selamat datang, ${userData.name}`);
+                    });
+                }
+
+                // 2. Show/Hide Password
+                const btnTogglePwd = byId("btn-toggle-pwd");
+                if (btnTogglePwd) {
+                    btnTogglePwd.addEventListener("click", function () {
+                        const pwdInput = byId("login-password");
+                        const eyeOpen = byId("eye-icon-open");
+                        const eyeClosed = byId("eye-icon-closed");
+                        if (!pwdInput) return;
+
+                        if (pwdInput.type === "password") {
+                            pwdInput.type = "text";
+                            if (eyeOpen) eyeOpen.classList.add("hidden");
+                            if (eyeClosed) eyeClosed.classList.remove("hidden");
+                        } else {
+                            pwdInput.type = "password";
+                            if (eyeOpen) eyeOpen.classList.remove("hidden");
+                            if (eyeClosed) eyeClosed.classList.add("hidden");
+                        }
+                    });
+                }
+
+                // 3. Submit Form Login
+                const loginForm = byId("login-form");
+                if (loginForm) {
+                    loginForm.addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        const nikInput = byId("login-nik");
+                        const nikVal = nikInput ? nikInput.value.trim() : "2023052701";
+                        if (!nikVal) return;
+
+                        userData.nik = nikVal;
+                        if (nikVal === "2023052701") {
+                            userData.name = "Muchamad Rizal";
+                            userData.role = "Production & Utility Specialist";
+                        } else if (userData.name === "Muchamad Rizal") {
+                            userData.name = "Karyawan #" + nikVal;
+                            userData.avatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(userData.name)}&background=10b981&color=fff&size=150&bold=true`;
+                        }
+
+                        saveStorage("mti_portal_user", userData);
+                        try { localStorage.setItem("mti_portal_logged_in", "true"); } catch (err) {}
+
+                        renderUserProfile();
+                        showMainApp();
+                        showToast("Login Berhasil!", `Selamat datang di Portal PT MTI, ${userData.name}`);
+                    });
+                }
+
+                // 4. Notifikasi Lonceng
+                const btnBell = byId("btn-bell-notif");
+                if (btnBell) {
+                    btnBell.addEventListener("click", function () {
+                        showToast(
+                            "Notifikasi Kehadiran (2)",
+                            `Status Anda: ${userData.isCheckedIn ? "SUDAH ABSEN (" + userData.checkinTime + ")" : "BELUM ABSEN"} • Shift Normal KIP Kendal`,
+                            "info"
+                        );
+                    });
+                }
+
+                // 5. Upload Foto Profil
+                const avatarUpload = byId("avatar-upload");
+                if (avatarUpload) {
+                    avatarUpload.addEventListener("change", function (e) {
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = function (event) {
+                            userData.avatar = event.target.result;
+                            saveStorage("mti_portal_user", userData);
+                            renderUserProfile();
+                            showToast("Foto Profil Diperbarui!", "Foto karyawan berhasil diperbarui.");
+                        };
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                // 6. Toggle Absen Masuk / Absen Pulang
+                const btnToggleAbsen = byId("btn-toggle-absen");
+                if (btnToggleAbsen) {
+                    btnToggleAbsen.addEventListener("click", function () {
+                        const now = new Date();
+                        const hh = String(now.getHours()).padStart(2, "0");
+                        const mm = String(now.getMinutes()).padStart(2, "0");
+                        const timeStr = `${hh}:${mm} WIB`;
+
+                        userData.isCheckedIn = !userData.isCheckedIn;
+                        if (userData.isCheckedIn) {
+                            userData.checkinTime = timeStr;
+                            showToast("Absen Masuk Tercatat!", `Status Anda kini SUDAH ABSEN (${timeStr})`);
+                        } else {
+                            showToast("Absen Pulang Tercatat!", `Terima kasih atas kerja keras Anda hari ini (${timeStr})`, "info");
+                        }
+                        saveStorage("mti_portal_user", userData);
+                        renderUserProfile();
+                    });
+                }
+
+                // 7. Navigasi Bawah & Tombol Akses Cepat
+                document.querySelectorAll(".nav-item").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        const target = btn.getAttribute("data-nav");
+                        if (target) switchTab(target);
+                    });
+                });
+
+                document.querySelectorAll("[data-quick-tab]").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        const target = btn.getAttribute("data-quick-tab");
+                        if (target) switchTab(target);
+                    });
+                });
+
+                // 8. Kontrol Kamera GPS
+                const btnSwitchCam = byId("btn-switch-camera");
+                if (btnSwitchCam) {
+                    btnSwitchCam.addEventListener("click", function () {
+                        retakeCameraPhoto(true);
+                        currentFacingMode = currentFacingMode === "environment" ? "user" : "environment";
+                        const lbl = byId("camera-facing-label");
+                        if (lbl) lbl.textContent = currentFacingMode === "user" ? "Depan" : "Belakang";
+                        startCamera();
+                        showToast("Kamera Diputar", currentFacingMode === "user" ? "Menggunakan Kamera Depan" : "Menggunakan Kamera Belakang", "info");
+                    });
+                }
+
+                const btnRefreshGps = byId("btn-refresh-gps");
+                if (btnRefreshGps) {
+                    btnRefreshGps.addEventListener("click", function () {
+                        refreshGPSLocation(false);
+                    });
+                }
+
+                const btnCapture = byId("btn-capture-photo");
+                if (btnCapture) {
+                    btnCapture.addEventListener("click", captureWatermarkedPhoto);
+                }
+
+                const btnRetake = byId("btn-retake-photo");
+                if (btnRetake) {
+                    btnRetake.addEventListener("click", function () {
+                        retakeCameraPhoto(false);
+                    });
+                }
+
+                const btnDownloadPreview = byId("btn-download-preview");
+                if (btnDownloadPreview) {
+                    btnDownloadPreview.addEventListener("click", function () {
+                        showToast("Foto Diunduh!", "Bukti foto watermark GPS berhasil disimpan.");
+                    });
+                }
+
+                // 9. Slider & Submit Laporan Pencapaian Kerja
+                const achPercentInput = byId("ach-percent");
+                const achPercentLabel = byId("ach-percent-label");
+                if (achPercentInput && achPercentLabel) {
+                    achPercentInput.addEventListener("input", function () {
+                        achPercentLabel.textContent = achPercentInput.value + "%";
+                    });
+                }
+
+                const achievementForm = byId("achievement-form");
+                if (achievementForm) {
+                    achievementForm.addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        const titleEl = byId("ach-title");
+                        const divEl = byId("ach-division");
+                        const percentEl = byId("ach-percent");
+                        const descEl = byId("ach-desc");
+
+                        const now = new Date();
+                        const hh = String(now.getHours()).padStart(2, "0");
+                        const mm = String(now.getMinutes()).padStart(2, "0");
+
+                        const newItem = {
+                            id: Date.now(),
+                            title: titleEl ? titleEl.value.trim() : "Target Harian",
+                            division: divEl ? divEl.value : "Production & Utility",
+                            percent: percentEl ? percentEl.value : "100",
+                            desc: descEl ? descEl.value.trim() : "",
+                            date: `Hari ini, ${hh}:${mm} WIB`
+                        };
+
+                        achievements.unshift(newItem);
+                        saveStorage("mti_portal_ach", achievements);
+
+                        achievementForm.reset();
+                        if (percentEl) percentEl.value = 100;
+                        if (achPercentLabel) achPercentLabel.textContent = "100%";
+
+                        renderAchievements();
+                        showToast("Laporan Terkirim!", "Pencapaian kerja Anda berhasil disimpan.");
+                    });
+                }
+
+                // 10. Kategori Dinamis & Submit Izin, Cuti & Terlambat
+                document.querySelectorAll('input[name="leaveType"]').forEach(function (radio) {
+                    radio.addEventListener("change", function () {
+                        const endWrap = byId("leave-end-wrapper");
+                        const lateWrap = byId("late-time-wrapper");
+                        if (radio.value === "Laporan Terlambat") {
+                            if (endWrap) endWrap.classList.add("hidden");
+                            if (lateWrap) lateWrap.classList.remove("hidden");
+                        } else {
+                            if (endWrap) endWrap.classList.remove("hidden");
+                            if (lateWrap) lateWrap.classList.add("hidden");
+                        }
+                    });
+                });
+
+                const leaveForm = byId("leave-form");
+                if (leaveForm) {
+                    leaveForm.addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        const checkedRadio = document.querySelector('input[name="leaveType"]:checked');
+                        const type = checkedRadio ? checkedRadio.value : "Izin Keperluan";
+                        const start = byId("leave-start") ? byId("leave-start").value : today;
+                        const end = byId("leave-end") ? byId("leave-end").value : today;
+                        const lateTime = byId("late-time") ? byId("late-time").value : "08:30";
+                        const reasonEl = byId("leave-reason");
+                        const reason = reasonEl ? reasonEl.value.trim() : "";
+
+                        let dateRange = start;
+                        if (type === "Laporan Terlambat") {
+                            dateRange = `${start} (Perkiraan Tiba ${lateTime} WIB)`;
+                        } else if (end && end !== start) {
+                            dateRange = `${start} s/d ${end}`;
+                        }
+
+                        const newLeave = {
+                            id: Date.now(),
+                            type: type,
+                            dateRange: dateRange,
+                            reason: reason,
+                            status: "Menunggu Verifikasi"
+                        };
+
+                        leaves.unshift(newLeave);
+                        saveStorage("mti_portal_leaves", leaves);
+
+                        if (reasonEl) reasonEl.value = "";
+                        renderLeaves();
+                        showToast(`${type} Terkirim!`, "Pengajuan Anda telah diteruskan ke HRD & Atasan.");
+                    });
+                }
+
+                // 11. Tombol Logout & Modal Info Dev
+                const btnLogout = byId("btn-logout");
+                if (btnLogout) {
+                    btnLogout.addEventListener("click", function () {
+                        stopCamera();
+                        try { localStorage.removeItem("mti_portal_logged_in"); } catch (e) {}
+                        const mainApp = byId("main-app");
+                        const loginScreen = byId("login-screen");
+                        if (mainApp) mainApp.classList.add("hidden");
+                        if (loginScreen) loginScreen.classList.remove("hidden");
+                        showToast("Berhasil Keluar", "Sesi akun Anda telah ditutup.", "info");
+                    });
+                }
+
+                const btnOpenDev = byId("btn-open-dev-modal");
+                const btnCloseDevX = byId("btn-close-dev-x");
+                const btnCloseDevMain = byId("btn-close-dev-main");
+                const devModalOverlay = byId("dev-modal");
+
+                if (btnOpenDev) btnOpenDev.addEventListener("click", openDevModal);
+                if (btnCloseDevX) btnCloseDevX.addEventListener("click", closeDevModal);
+                if (btnCloseDevMain) btnCloseDevMain.addEventListener("click", closeDevModal);
+                if (devModalOverlay) {
+                    devModalOverlay.addEventListener("click", function (e) {
+                        if (e.target === devModalOverlay) closeDevModal();
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
